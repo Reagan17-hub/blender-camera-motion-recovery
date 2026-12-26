@@ -1,0 +1,19 @@
+# Blender 5.3 Extension 清单示例（如需从传统插件升级为官方 Extension 格式，
+# 将本文件重命名为 blender_manifest.toml 放入 camera_motion_recovery/ 目录，
+# 移除 __init__.py 中的 bl_info，并把内部相对导入保持为 `from .xxx import ...` 即可。）
+
+schema_version = "1.0.0"
+
+id = "camera_motion_recovery"
+version = "1.0.0"
+name = "视频运镜自动还原 (Camera Motion Recovery)"
+tagline = "自动还原视频拍摄相机运镜与逐帧变焦，支持动态遮罩与三挡插针无漂移切换"
+maintainer = "CV & Blender Engineering"
+type = "add-on"
+
+blender_version_min = "5.3.0"
+license = ["SPDX:GPL-3.0-or-later"]
+platforms = ["windows-x64", "linux-x64", "macos-arm64"]
+
+[permissions]
+files = "只读读取用户指定的源视频、导出/导入遮罩序列、焦距曲线 CSV 与相机轨迹 JSON/CSV"
